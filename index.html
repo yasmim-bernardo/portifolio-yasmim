@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Yasmim Bernardo - Desenvolvedora Front-End especializada em criar interfaces modernas, funcionais e orientadas a resultados.">
+  <meta name="keywords" content="desenvolvedora front-end, HTML, CSS, JavaScript, Supabase, UX/UI, portfolio">
+  <meta name="author" content="Yasmim Bernardo">
+  <title>Yasmim Bernardo — Desenvolvedora Front-End</title>
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0A0E27;
+      --bg-secondary: #12141E;
+      --bg-tertiary: #1A1D2E;
+      --accent: #00D9FF;
+      --accent-light: #33E9FF;
+      --accent-glow: rgba(0, 217, 255, 0.2);
+      --accent-warm: #FF6B35;
+      --accent-gold: #FFD700;
+      --text-primary: #F8F9FA;
+      --text-secondary: #C0C3D0;
+      --text-muted: #8A8D9A;
+      --border: rgba(0, 217, 255, 0.1);
+    }
+    
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    html, body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Sora', system-ui, sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .font-mono { font-family: 'JetBrains Mono', monospace; }
+    
+    /* Animated background grid */
+    .grid-bg {
+      background-image: 
+        linear-gradient(rgba(193, 141, 180, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(193, 141, 180, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    
+    /* Glow effects */
+    .glow-accent {
+      box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(193, 141, 180, 0.1);
+    }
+    
+    .radial-glow {
+      background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 70%);
+    }
+    
+    /* Scroll animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transition: opacity 1s ease-out;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+    }
+    
+    /* Hero entrance animations */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    
+    .hero-anim-1 { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+    .hero-anim-2 { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both; }
+    .hero-anim-3 { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both; }
+    .hero-anim-4 { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.65s both; }
+    .hero-anim-5 { animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both; }
+    .hero-anim-visual { animation: fadeInScale 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both; }
+    
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    .float { animation: float 6s ease-in-out infinite; }
+    
+    /* Pulse glow */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+    }
+    
+    .pulse-glow { animation: pulseGlow 4s ease-in-out infinite; }
+    
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    /* Button hover */
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px -5px var(--accent-glow);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: rgba(193, 141, 180, 0.05);
+      transform: translateY(-2px);
+    }
+    
+    /* Card hover */
+    .project-card {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .project-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 0%, var(--accent-glow) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent) !important;
+    }
+    
+    .project-card:hover::before {
+      opacity: 0.3;
+    }
+
+    .project-preview {
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .project-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #000;
+    }
+
+    .project-card:hover .project-preview {
+      transform: scale(1.05);
+    }
+    
+    /* Skill bars */
+    .skill-bar {
+      position: relative;
+      height: 6px;
+      background: rgba(193, 141, 180, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    
+    .skill-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+      border-radius: 3px;
+      width: 0;
+      transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    /* Nav backdrop */
+    .nav-backdrop {
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(14, 27, 72, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+    
+    /* Timeline */
+    .timeline-line {
+      background: linear-gradient(to bottom, var(--accent) 0%, var(--accent) 70%, transparent 100%);
+    }
+    
+    .timeline-dot {
+      box-shadow: 0 0 0 4px var(--bg-primary), 0 0 20px var(--accent-glow);
+    }
+    
+    /* Tech pill */
+    .tech-pill {
+      background: rgba(193, 141, 180, 0.08);
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+    
+    .tech-pill:hover {
+      background: rgba(193, 141, 180, 0.15);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    
+    /* Menu mobile animation */
+    .mobile-menu {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .mobile-menu.hidden-menu {
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+    }
+    
+    /* Nav link */
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      color: var(--accent);
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    
+    /* Code window */
+    .code-window {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    
+    /* Blob */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    
+    /* Noise texture overlay */
+    .noise::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    
+    /* Scroll bar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--bg-tertiary); border-radius: 5px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    
+    /* Focus states */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    
+    /* Avatar glow */
+    .avatar-glow {
+      background: conic-gradient(from 0deg, var(--accent), transparent, var(--accent));
+      animation: spin 8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Marquee for tech stack */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    
+    .marquee-track {
+      animation: marquee 30s linear infinite;
+    }
+    
+    /* Section divider */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    
+    .section-label::before {
+      content: '';
+      width: 30px;
+      height: 1px;
+      background: var(--accent);
+    }
+    
+    @media (max-width: 768px) {
+      .grid-bg { background-size: 40px 40px; }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full overflow-x-hidden">
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 nav-backdrop">
+   <nav class="max-w-7xl mx-auto px-6 md:px-10 py-4 flex items-center justify-between" aria-label="Navegação principal">
+    <a href="#hero" class="flex items-center gap-2 group">
+     <div class="w-9 h-9 rounded-lg flex items-center justify-center font-mono font-bold text-sm" style="background: var(--accent); color: var(--bg-primary);">
+      YB
+     </div><span class="font-mono text-sm hidden sm:block" style="color: var(--text-secondary);"> <span style="color: var(--accent);">&lt;</span>yasmim<span style="color: var(--accent);">/&gt;</span> </span> </a>
+    <ul class="hidden md:flex items-center gap-8 text-sm font-medium" style="color: var(--text-secondary);">
+     <li><a href="#sobre" class="nav-link"><span style="color: var(--accent);" class="font-mono text-xs">01.</span> Sobre</a></li>
+     <li><a href="#skills" class="nav-link"><span style="color: var(--accent);" class="font-mono text-xs">02.</span> Skills</a></li>
+     <li><a href="#projetos" class="nav-link"><span style="color: var(--accent);" class="font-mono text-xs">03.</span> Projetos</a></li>
+     <li><a href="#jornada" class="nav-link"><span style="color: var(--accent);" class="font-mono text-xs">04.</span> Jornada</a></li>
+     <li><a href="#contato" class="nav-link"><span style="color: var(--accent);" class="font-mono text-xs">05.</span> Contato</a></li>
+    </ul><a href="#contato" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold btn-primary"> Contratar <i data-lucide="arrow-up-right" class="w-4 h-4"></i> </a> <button id="menuToggle" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg" style="color: var(--text-primary);" aria-label="Abrir menu" aria-expanded="false"> <i data-lucide="menu" class="w-6 h-6" id="menuIcon"></i> </button>
+   </nav>
+   <div id="mobileMenu" class="mobile-menu hidden-menu md:hidden absolute top-full left-0 right-0 nav-backdrop border-t" style="border-color: var(--border);">
+    <ul class="flex flex-col p-6 gap-1">
+     <li><a href="#sobre" class="mobile-link flex items-center gap-3 py-3 px-4 rounded-lg" style="color: var(--text-secondary);"><span style="color: var(--accent);" class="font-mono text-xs">01.</span> Sobre</a></li>
+     <li><a href="#skills" class="mobile-link flex items-center gap-3 py-3 px-4 rounded-lg" style="color: var(--text-secondary);"><span style="color: var(--accent);" class="font-mono text-xs">02.</span> Skills</a></li>
+     <li><a href="#projetos" class="mobile-link flex items-center gap-3 py-3 px-4 rounded-lg" style="color: var(--text-secondary);"><span style="color: var(--accent);" class="font-mono text-xs">03.</span> Projetos</a></li>
+     <li><a href="#jornada" class="mobile-link flex items-center gap-3 py-3 px-4 rounded-lg" style="color: var(--text-secondary);"><span style="color: var(--accent);" class="font-mono text-xs">04.</span> Jornada</a></li>
+     <li><a href="#contato" class="mobile-link flex items-center gap-3 py-3 px-4 rounded-lg" style="color: var(--text-secondary);"><span style="color: var(--accent);" class="font-mono text-xs">05.</span> Contato</a></li>
+     <li class="pt-3"><a href="#contato" class="mobile-link flex items-center justify-center gap-2 py-3 px-4 rounded-lg font-semibold btn-primary">Contratar <i data-lucide="arrow-up-right" class="w-4 h-4"></i></a></li>
+    </ul>
+   </div>
+  </header>
+  <main class="w-full">
+   <!-- HERO -->
+   <section id="hero" class="relative min-h-[100%] pt-32 pb-20 px-6 md:px-10 overflow-hidden noise">
+    <div class="grid-bg absolute inset-0 opacity-60"></div>
+    <div class="blob" style="background: var(--accent); width: 500px; height: 500px; top: -100px; right: -100px;"></div>
+    <div class="blob" style="background: #4A5BC7; width: 400px; height: 400px; bottom: -50px; left: -100px; opacity: 0.2;"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+     <div class="grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7">
+       <div class="hero-anim-1 inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8" style="background: rgba(193, 141, 180, 0.08); border: 1px solid var(--border);">
+        <span class="relative flex h-2 w-2"> <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background: #4ADE80;"></span> <span class="relative inline-flex rounded-full h-2 w-2" style="background: #4ADE80;"></span> </span> <span class="text-xs font-mono" style="color: var(--text-secondary);">Disponível para novas oportunidades</span>
+       </div>
+       <p class="hero-anim-2 font-mono text-sm mb-4" style="color: var(--accent);">Olá, meu nome é</p>
+       <h1 id="heroName" class="hero-anim-3 text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-4 gradient-text">Yasmim Bernardo.</h1>
+       <h2 id="heroTitle" class="hero-anim-3 text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6" style="color: var(--text-secondary);">Desenvolvedora Front-End</h2>
+       <p id="heroSubtitle" class="hero-anim-4 text-lg sm:text-xl font-medium mb-4 max-w-2xl" style="color: var(--text-primary);">Criando interfaces modernas, funcionais e orientadas a resultados.</p>
+       <p id="heroDescription" class="hero-anim-4 text-base leading-relaxed mb-10 max-w-xl" style="color: var(--text-muted);">Transformo ideias em experiências digitais bem estruturadas, unindo design, código e foco no usuário. Entrego projetos com clareza técnica e atenção aos detalhes.</p>
+       <div class="hero-anim-5 flex flex-wrap gap-4">
+        <a href="#projetos" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold btn-primary text-sm"> Ver Projetos <i data-lucide="folder-open" class="w-4 h-4"></i> </a> <a href="#contato" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg font-semibold btn-secondary text-sm"> Entrar em contato <i data-lucide="mail" class="w-4 h-4"></i> </a>
+       </div>
+       <div class="hero-anim-5 flex items-center gap-6 mt-12">
+        <span class="font-mono text-xs" style="color: var(--text-muted);">SIGA-ME</span>
+        <div class="h-px w-12" style="background: var(--border);"></div><a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg flex items-center justify-center transition-all hover:-translate-y-1" style="background: rgba(193, 141, 180, 0.08); color: var(--text-secondary);" aria-label="GitHub" id="socialGithub"> <i data-lucide="github" class="w-5 h-5"></i> </a> <a href="https://www.linkedin.com/in/yasmim-bernardo-568267205/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg flex items-center justify-center transition-all hover:-translate-y-1" style="background: rgba(193, 141, 180, 0.08); color: var(--text-secondary);" aria-label="LinkedIn" id="socialLinkedin"> <i data-lucide="linkedin" class="w-5 h-5"></i> </a> <a href="mailto:yasmimbernardo1992@gmail.com" class="w-10 h-10 rounded-lg flex items-center justify-center transition-all hover:-translate-y-1" style="background: rgba(193, 141, 180, 0.08); color: var(--text-secondary);" aria-label="E-mail"> <i data-lucide="mail" class="w-5 h-5"></i> </a>
+       </div>
+      </div>
+      <div class="lg:col-span-5 hero-anim-visual">
+       <div class="relative">
+        <div class="code-window glow-accent">
+         <div class="flex items-center gap-2 px-4 py-3 border-b" style="border-color: var(--border); background: var(--bg-tertiary);">
+          <div class="flex gap-1.5">
+           <div class="w-3 h-3 rounded-full" style="background: #FF5F57;"></div>
+           <div class="w-3 h-3 rounded-full" style="background: #FEBC2E;"></div>
+           <div class="w-3 h-3 rounded-full" style="background: #28C840;"></div>
+          </div><span class="font-mono text-xs ml-3" style="color: var(--text-muted);">yasmim.jsx</span>
+         </div>
+         <div class="p-5 font-mono text-xs sm:text-sm leading-relaxed">
+          <div style="color: #7A7A92;">
+           1
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">2</span> <span><span style="color: #C18DB4;">const</span> <span style="color: #F5F3F7;">dev</span> <span style="color: #C18DB4;">=</span> <span style="color: #D4A7C7;">{</span></span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">3</span> <span class="pl-4"><span style="color: #B8B5C7;">nome</span>: <span style="color: #90EE90;">'Yasmim Bernardo'</span>,</span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">4</span> <span class="pl-4"><span style="color: #B8B5C7;">stack</span>: <span style="color: #D4A7C7;">[</span></span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">5</span> <span class="pl-8"><span style="color: #90EE90;">'HTML'</span>, <span style="color: #90EE90;">'CSS'</span>,</span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">6</span> <span class="pl-8"><span style="color: #90EE90;">'JavaScript'</span>,</span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">7</span> <span class="pl-8"><span style="color: #90EE90;">'Supabase'</span></span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">8</span> <span class="pl-4"><span style="color: #D4A7C7;">]</span>,</span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">9</span> <span class="pl-4"><span style="color: #B8B5C7;">foco</span>: <span style="color: #90EE90;">'resultados'</span>,</span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">10</span> <span class="pl-4"><span style="color: #B8B5C7;">status</span>: <span style="color: #90EE90;">'open to work'</span></span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">11</span> <span><span style="color: #D4A7C7;">}</span>;</span>
+          </div>
+          <div class="flex gap-4"><span style="color: #7A7A92;">12</span> <span class="flex items-center"><span class="inline-block w-2 h-4 ml-1 pulse-glow" style="background: var(--accent);"></span></span>
+          </div>
+         </div>
+        </div><!-- Floating badges -->
+        <div class="absolute -top-4 -right-4 float" style="animation-delay: 0s;">
+         <div class="px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-mono" style="background: var(--bg-secondary); border: 1px solid var(--accent); box-shadow: 0 4px 20px var(--accent-glow);">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5" style="color: var(--accent);"></i> <span style="color: var(--text-primary);">UI/UX</span>
+         </div>
+        </div>
+        <div class="absolute -bottom-4 -left-4 float" style="animation-delay: 2s;">
+         <div class="px-3 py-2 rounded-lg flex items-center gap-2 text-xs font-mono" style="background: var(--bg-secondary); border: 1px solid var(--accent);">
+          <i data-lucide="code-2" class="w-3.5 h-3.5" style="color: var(--accent);"></i> <span style="color: var(--text-primary);">Clean Code</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div><!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 hidden lg:flex flex-col items-center gap-2 pulse-glow">
+     <span class="font-mono text-xs" style="color: var(--text-muted);">scroll</span>
+     <div class="w-px h-10" style="background: linear-gradient(to bottom, var(--accent), transparent);"></div>
+    </div>
+   </section><!-- TECH MARQUEE -->
+   <section class="py-8 border-y relative overflow-hidden" style="border-color: var(--border); background: var(--bg-secondary);">
+    <div class="marquee-track flex gap-16 whitespace-nowrap">
+     <div class="flex gap-16 items-center font-mono text-sm" style="color: var(--text-muted);">
+      <span class="flex items-center gap-3"><i data-lucide="code-2" class="w-4 h-4" style="color: var(--accent);"></i> HTML5</span> <span class="flex items-center gap-3"><i data-lucide="palette" class="w-4 h-4" style="color: var(--accent);"></i> CSS3</span> <span class="flex items-center gap-3"><i data-lucide="braces" class="w-4 h-4" style="color: var(--accent);"></i> JAVASCRIPT</span> <span class="flex items-center gap-3"><i data-lucide="database" class="w-4 h-4" style="color: var(--accent);"></i> SUPABASE</span> <span class="flex items-center gap-3"><i data-lucide="figma" class="w-4 h-4" style="color: var(--accent);"></i> UX/UI DESIGN</span> <span class="flex items-center gap-3"><i data-lucide="git-branch" class="w-4 h-4" style="color: var(--accent);"></i> GIT/GITHUB</span> <span class="flex items-center gap-3"><i data-lucide="smartphone" class="w-4 h-4" style="color: var(--accent);"></i> RESPONSIVO</span> <span class="flex items-center gap-3"><i data-lucide="plug" class="w-4 h-4" style="color: var(--accent);"></i> APIs</span>
+     </div>
+     <div class="flex gap-16 items-center font-mono text-sm" style="color: var(--text-muted);" aria-hidden="true">
+      <span class="flex items-center gap-3"><i data-lucide="code-2" class="w-4 h-4" style="color: var(--accent);"></i> HTML5</span> <span class="flex items-center gap-3"><i data-lucide="palette" class="w-4 h-4" style="color: var(--accent);"></i> CSS3</span> <span class="flex items-center gap-3"><i data-lucide="braces" class="w-4 h-4" style="color: var(--accent);"></i> JAVASCRIPT</span> <span class="flex items-center gap-3"><i data-lucide="database" class="w-4 h-4" style="color: var(--accent);"></i> SUPABASE</span> <span class="flex items-center gap-3"><i data-lucide="figma" class="w-4 h-4" style="color: var(--accent);"></i> UX/UI DESIGN</span> <span class="flex items-center gap-3"><i data-lucide="git-branch" class="w-4 h-4" style="color: var(--accent);"></i> GIT/GITHUB</span> <span class="flex items-center gap-3"><i data-lucide="smartphone" class="w-4 h-4" style="color: var(--accent);"></i> RESPONSIVO</span> <span class="flex items-center gap-3"><i data-lucide="plug" class="w-4 h-4" style="color: var(--accent);"></i> APIs</span>
+     </div>
+    </div>
+   </section><!-- SOBRE -->
+   <section id="sobre" class="py-24 md:py-32 px-6 md:px-10 relative">
+    <div class="max-w-6xl mx-auto">
+     <div class="fade-up mb-12">
+      <span class="section-label">01. Sobre mim</span>
+      <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-2">Quem está por trás do código</h2>
+     </div>
+     <div class="grid md:grid-cols-5 gap-12 items-start">
+      <div class="md:col-span-3 fade-up space-y-5" style="color: var(--text-secondary);" id="aboutTextContainer">
+       <p class="text-lg leading-relaxed">Sou <strong style="color: var(--text-primary);">desenvolvedora front-end</strong> com foco em construir soluções práticas que resolvem problemas reais. Trabalho com <strong style="color: var(--accent);">HTML, CSS, JavaScript e Supabase</strong>, e desenvolvo sistemas completos — como dashboards e plataformas de agendamento — com atenção à usabilidade e performance.</p>
+       <p class="leading-relaxed">Tenho <strong style="color: var(--text-primary);">background em design e marketing</strong>, o que me permite enxergar o produto além do código: entendo UX/UI, hierarquia visual e como uma interface bem pensada impacta diretamente o resultado do negócio.</p>
+       <p class="leading-relaxed">No dia a dia, atuo do levantamento de requisitos à entrega — conversando com clientes, estruturando fluxos e escrevendo código limpo e organizado. Valorizo <strong style="color: var(--text-primary);">aprendizado contínuo</strong>, comunicação clara e processos bem definidos.</p>
+       <p class="leading-relaxed">Atualmente, estou em busca de uma oportunidade <strong style="color: var(--accent);">CLT ou PJ</strong> para evoluir dentro de um time técnico e contribuir com projetos de impacto.</p>
+      </div>
+      <div class="md:col-span-2 fade-up">
+       <div class="relative">
+        <div class="absolute -inset-1 rounded-2xl avatar-glow opacity-60"></div>
+        <div class="relative rounded-2xl p-8" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+         <div class="flex items-center gap-4 mb-6">
+          <div class="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold" style="background: linear-gradient(135deg, var(--accent), #8B5FA8); color: var(--bg-primary);">
+           YB
+          </div>
+          <div>
+           <h3 class="font-semibold text-lg">Yasmim Bernardo</h3>
+           <p class="text-sm" style="color: var(--text-muted);">Front-End Developer</p>
+          </div>
+         </div>
+         <div class="space-y-4 text-sm">
+          <div class="flex items-center justify-between pb-4" style="border-bottom: 1px solid var(--border);">
+           <span class="flex items-center gap-2" style="color: var(--text-muted);"><i data-lucide="map-pin" class="w-4 h-4"></i> Localização</span> <span style="color: var(--text-primary);">Brasil</span>
+          </div>
+          <div class="flex items-center justify-between pb-4" style="border-bottom: 1px solid var(--border);">
+           <span class="flex items-center gap-2" style="color: var(--text-muted);"><i data-lucide="briefcase" class="w-4 h-4"></i> Formato</span> <span style="color: var(--text-primary);">CLT / PJ</span>
+          </div>
+          <div class="flex items-center justify-between pb-4" style="border-bottom: 1px solid var(--border);">
+           <span class="flex items-center gap-2" style="color: var(--text-muted);"><i data-lucide="wifi" class="w-4 h-4"></i> Modalidade</span> <span style="color: var(--text-primary);">Remoto</span>
+          </div>
+          <div class="flex items-center justify-between">
+           <span class="flex items-center gap-2" style="color: var(--text-muted);"><i data-lucide="languages" class="w-4 h-4"></i> Idioma</span> <span style="color: var(--text-primary);">Português</span>
+          </div>
+         </div><a href="#contato" class="mt-6 w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold btn-primary"> Vamos conversar <i data-lucide="arrow-right" class="w-4 h-4"></i> </a>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- SKILLS -->
+   <section id="skills" class="py-24 md:py-32 px-6 md:px-10 relative" style="background: var(--bg-secondary);">
+    <div class="blob" style="background: var(--accent); width: 400px; height: 400px; top: 20%; right: -100px; opacity: 0.15;"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+     <div class="fade-up mb-16 text-center">
+      <span class="section-label" style="justify-content: center; display: inline-flex;">02. Tecnologias</span>
+      <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Stack &amp; habilidades</h2>
+      <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">Ferramentas e conhecimentos que uso para construir interfaces performáticas e bem estruturadas.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <!-- Front-end -->
+      <div class="fade-up rounded-2xl p-8" style="background: var(--bg-primary); border: 1px solid var(--border);">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: var(--accent-glow); color: var(--accent);">
+        <i data-lucide="layout-dashboard" class="w-6 h-6"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-1">Front-end</h3>
+       <p class="text-sm mb-8" style="color: var(--text-muted);">Construção de interfaces</p>
+       <div class="space-y-5">
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">HTML5</span> <span class="font-mono" style="color: var(--accent);">95%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="95"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">CSS3 / Tailwind</span> <span class="font-mono" style="color: var(--accent);">90%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="90"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">JavaScript</span> <span class="font-mono" style="color: var(--accent);">85%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="85"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">Responsividade</span> <span class="font-mono" style="color: var(--accent);">92%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="92"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Ferramentas -->
+      <div class="fade-up rounded-2xl p-8" style="background: var(--bg-primary); border: 1px solid var(--border); transition-delay: 0.1s;">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: var(--accent-glow); color: var(--accent);">
+        <i data-lucide="wrench" class="w-6 h-6"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-1">Ferramentas</h3>
+       <p class="text-sm mb-8" style="color: var(--text-muted);">Backend e fluxo de trabalho</p>
+       <div class="space-y-5">
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">Supabase</span> <span class="font-mono" style="color: var(--accent);">80%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="80"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">Git / GitHub</span> <span class="font-mono" style="color: var(--accent);">85%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="85"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">Integração com APIs</span> <span class="font-mono" style="color: var(--accent);">78%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="78"></div>
+         </div>
+        </div>
+        <div>
+         <div class="flex justify-between text-sm mb-2">
+          <span class="font-medium">Figma</span> <span class="font-mono" style="color: var(--accent);">88%</span>
+         </div>
+         <div class="skill-bar">
+          <div class="skill-bar-fill" data-width="88"></div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Complementares -->
+      <div class="fade-up rounded-2xl p-8" style="background: var(--bg-primary); border: 1px solid var(--border); transition-delay: 0.2s;">
+       <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background: var(--accent-glow); color: var(--accent);">
+        <i data-lucide="sparkles" class="w-6 h-6"></i>
+       </div>
+       <h3 class="text-xl font-bold mb-1">Complementares</h3>
+       <p class="text-sm mb-8" style="color: var(--text-muted);">Visão de produto</p>
+       <div class="flex flex-wrap gap-2">
+        <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">UX/UI Design</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Design System</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Prototipação</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Levantamento de Requisitos</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Comunicação com cliente</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Organização de processos</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Marketing Digital</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Clean Code</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">Acessibilidade</span> <span class="tech-pill px-3 py-2 rounded-lg text-xs font-medium">SEO básico</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- PROJETOS -->
+   <section id="projetos" class="py-24 md:py-32 px-6 md:px-10 relative">
+    <div class="max-w-7xl mx-auto">
+     <div class="fade-up mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+       <span class="section-label">03. Portfólio</span>
+       <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Projetos em destaque</h2>
+       <p class="text-lg max-w-2xl" style="color: var(--text-secondary);">Uma seleção de projetos que resolvem problemas reais, com foco em UX, código limpo e resultados mensuráveis.</p>
+      </div><a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-mono group" style="color: var(--accent);" id="projectsGithubLink"> Ver todos no GitHub <i data-lucide="arrow-up-right" class="w-4 h-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"></i> </a>
+     </div>
+     <div class="fade-up mb-10 rounded-xl p-4 md:p-5 flex items-start gap-3" style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.25);">
+      <i data-lucide="badge-check" class="w-5 h-5 mt-0.5 flex-shrink-0" style="color: #4ADE80;"></i>
+      <p class="text-sm md:text-base leading-relaxed" style="color: var(--text-secondary);"><strong style="color: #4ADE80;">Projetos reais em produção:</strong> todos os projetos apresentados abaixo foram desenvolvidos para clientes reais e são utilizados no dia a dia.</p>
+     </div>
+     <div class="grid lg:grid-cols-2 gap-8">
+      <!-- Projeto 1 -->
+      <article class="fade-up project-card rounded-2xl overflow-hidden" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+              <div class="relative h-64 overflow-hidden" style="background: linear-gradient(135deg, #1A2B5C 0%, #0E1B48 100%);">
+        <video class="project-preview project-video" controls preload="metadata" playsinline aria-label="Demonstração em vídeo do sistema de agendamento">
+         <source src="videos/clinica.mp4" type="video/mp4">
+         Seu navegador não suporta reprodução de vídeo.
+        </video>
+       </div>
+       <div class="p-8">
+        <div class="flex items-center gap-2 mb-3">
+         <span class="font-mono text-xs px-2 py-1 rounded" style="background: var(--accent-glow); color: var(--accent);">Projeto em destaque</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Sistema de Agendamento com Dashboard</h3>
+        <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Problema:</strong> Pequenos negócios perdiam agendamentos por falta de controle e comunicação falha com clientes.</p>
+        <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Solução:</strong> Desenvolvi uma plataforma completa com cadastro de serviços, painel administrativo, visualização de horários em tempo real e persistência via Supabase.</p>
+        <div class="flex flex-wrap gap-2 mb-5">
+         <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">HTML</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">CSS</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">JavaScript</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">Supabase</span>
+        </div>
+        <div class="flex items-center gap-2 mb-6 p-3 rounded-lg" style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2);">
+         <i data-lucide="trending-up" class="w-4 h-4" style="color: #4ADE80;"></i> <span class="text-xs" style="color: var(--text-secondary);"><strong style="color: #4ADE80;">Resultado:</strong> Organização dos atendimentos e redução de faltas em processos manuais.</span>
+        </div>
+        <div class="flex gap-3">
+         <a href="#" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-primary"> Ver projeto <i data-lucide="external-link" class="w-4 h-4"></i> </a> <a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-secondary"> Código <i data-lucide="github" class="w-4 h-4"></i> </a>
+        </div>
+       </div>
+      </article><!-- Projeto 2 -->
+      <article class="fade-up project-card rounded-2xl overflow-hidden" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+              <div class="relative h-64 overflow-hidden" style="background: linear-gradient(135deg, #2D1B4E 0%, #0E1B48 100%);">
+        <video class="project-preview project-video" controls preload="metadata" playsinline aria-label="Demonstração em vídeo de landing page">
+         <source src="videos/landprainhamp4.mp4" type="video/mp4">
+         Seu navegador não suporta reprodução de vídeo.
+        </video>
+       </div>
+       <div class="p-8">
+        <div class="flex items-center gap-2 mb-3">
+         <span class="font-mono text-xs px-2 py-1 rounded" style="background: var(--bg-tertiary); color: var(--text-secondary);">Web Design</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Landing Pages de Alta Conversão</h3>
+        <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Problema:</strong> Clientes precisavam de páginas que comunicassem valor rapidamente e convertessem visitantes.</p>
+        <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Solução:</strong> Landing pages responsivas com hierarquia visual clara, copy direto e CTAs estratégicos. Desenvolvimento do design ao deploy.</p>
+        <div class="flex flex-wrap gap-2 mb-5">
+         <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">HTML</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">CSS</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">JavaScript</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">UX/UI</span>
+        </div>
+        <div class="flex items-center gap-2 mb-6 p-3 rounded-lg" style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2);">
+         <i data-lucide="target" class="w-4 h-4" style="color: #4ADE80;"></i> <span class="text-xs" style="color: var(--text-secondary);"><strong style="color: #4ADE80;">Resultado:</strong> Aumento do engajamento e melhora no fluxo de captação de leads.</span>
+        </div>
+        <div class="flex gap-3">
+         <a href="#" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-primary"> Ver projeto <i data-lucide="external-link" class="w-4 h-4"></i> </a> <a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-secondary"> Código <i data-lucide="github" class="w-4 h-4"></i> </a>
+        </div>
+       </div>
+      </article><!-- Projeto 3 -->
+      <article class="fade-up project-card rounded-2xl overflow-hidden lg:col-span-2" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+       <div class="grid md:grid-cols-2 gap-0">
+                <div class="relative h-64 md:h-auto overflow-hidden" style="background: linear-gradient(135deg, #3D1F5C 0%, #1A2B5C 100%);">
+         <video class="project-preview project-video" controls preload="metadata" playsinline aria-label="Demonstração em vídeo de interface para pequenos negócios">
+          <source src="videos/catalogorainha.mp4" type="video/mp4">
+          Seu navegador não suporta reprodução de vídeo.
+         </video>
+        </div>
+        <div class="p-8">
+         <div class="flex items-center gap-2 mb-3">
+          <span class="font-mono text-xs px-2 py-1 rounded" style="background: var(--bg-tertiary); color: var(--text-secondary);">Sistema Web</span>
+         </div>
+         <h3 class="text-2xl font-bold mb-3">Interfaces para Pequenos Negócios</h3>
+         <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Problema:</strong> Empreendedores sem ferramentas digitais acessíveis para gerenciar seu dia a dia.</p>
+         <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Solução:</strong> Interfaces sob medida, com foco em simplicidade, mobile-first e integrações que automatizam tarefas repetitivas.</p>
+         <div class="flex flex-wrap gap-2 mb-5">
+          <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">HTML</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">CSS</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">JavaScript</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">APIs</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">Supabase</span>
+         </div>
+         <div class="flex items-center gap-2 mb-6 p-3 rounded-lg" style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2);">
+          <i data-lucide="zap" class="w-4 h-4" style="color: #4ADE80;"></i> <span class="text-xs" style="color: var(--text-secondary);"><strong style="color: #4ADE80;">Resultado:</strong> Melhoria do fluxo operacional e ganho de tempo para o cliente focar no que importa.</span>
+         </div>
+         <div class="flex gap-3">
+          <a href="#" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-primary"> Ver projeto <i data-lucide="external-link" class="w-4 h-4"></i> </a> <a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-secondary"> Código <i data-lucide="github" class="w-4 h-4"></i> </a>
+         </div>
+        </div>
+       </div>
+      </article>
+          </div>
+     <div class="grid md:grid-cols-2 gap-8 mt-8">
+      <article class="fade-up project-card rounded-2xl overflow-hidden" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+       <div class="relative h-64 overflow-hidden" style="background: linear-gradient(135deg, #0E1B48 0%, #2D1B4E 100%);">
+        <video class="project-preview project-video" controls preload="metadata" playsinline aria-label="Demonstração em vídeo do projeto Loja Virtual">
+         <source src="videos/fulanadetal.mp4" type="video/mp4">
+         Seu navegador não suporta reprodução de vídeo.
+        </video>
+       </div>
+       <div class="p-8">
+        <div class="flex items-center gap-2 mb-3">
+         <span class="font-mono text-xs px-2 py-1 rounded" style="background: var(--bg-tertiary); color: var(--text-secondary);">E-commerce</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Loja Virtual</h3>
+        <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Problema:</strong> Pequenos negócios tinham dificuldade para apresentar produtos com clareza e converter visitas em vendas.</p>
+        <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Solução:</strong> Criação de uma loja virtual responsiva com vitrine organizada, páginas de produto e fluxo de contato otimizado para pedidos.</p>
+        <div class="flex flex-wrap gap-2 mb-5">
+         <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">HTML</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">CSS</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">JavaScript</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">Supabase</span>
+        </div>
+        <div class="flex items-center gap-2 mb-6 p-3 rounded-lg" style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2);">
+         <i data-lucide="shopping-cart" class="w-4 h-4" style="color: #4ADE80;"></i> <span class="text-xs" style="color: var(--text-secondary);"><strong style="color: #4ADE80;">Resultado:</strong> Melhor apresentação dos produtos e aumento da intenção de compra no contato com clientes.</span>
+        </div>
+        <div class="flex gap-3">
+         <a href="#" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-primary"> Ver projeto <i data-lucide="external-link" class="w-4 h-4"></i> </a> <a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-secondary"> Código <i data-lucide="github" class="w-4 h-4"></i> </a>
+        </div>
+       </div>
+      </article>
+      <article class="fade-up project-card rounded-2xl overflow-hidden" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+       <div class="relative h-64 overflow-hidden" style="background: linear-gradient(135deg, #1A2B5C 0%, #3D1F5C 100%);">
+        <video class="project-preview project-video" controls preload="metadata" playsinline aria-label="Demonstração em vídeo do projeto Catálogo Nail Designer">
+         <source src="videos/unha.mp4" type="video/mp4">
+         Seu navegador não suporta reprodução de vídeo.
+        </video>
+       </div>
+       <div class="p-8">
+        <div class="flex items-center gap-2 mb-3">
+         <span class="font-mono text-xs px-2 py-1 rounded" style="background: var(--bg-tertiary); color: var(--text-secondary);">Catálogo Digital</span>
+        </div>
+        <h3 class="text-2xl font-bold mb-3">Catálogo Nail Designer</h3>
+        <p class="text-sm leading-relaxed mb-4" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Problema:</strong> Profissionais de nail design precisavam mostrar serviços e valores de forma mais profissional, sem depender apenas de mensagens manuais.</p>
+        <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);"><strong style="color: var(--text-primary);">Solução:</strong> Desenvolvimento de um catálogo online com apresentação dos serviços, galeria visual, preços e chamadas para ação diretas no WhatsApp.</p>
+        <div class="flex flex-wrap gap-2 mb-5">
+         <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">HTML</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">CSS</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">JavaScript</span> <span class="tech-pill px-3 py-1.5 rounded-md text-xs font-mono">UX/UI</span>
+        </div>
+        <div class="flex items-center gap-2 mb-6 p-3 rounded-lg" style="background: rgba(74, 222, 128, 0.08); border: 1px solid rgba(74, 222, 128, 0.2);">
+         <i data-lucide="sparkles" class="w-4 h-4" style="color: #4ADE80;"></i> <span class="text-xs" style="color: var(--text-secondary);"><strong style="color: #4ADE80;">Resultado:</strong> Atendimento mais ágil e aumento da conversão de visitantes em agendamentos.</span>
+        </div>
+        <div class="flex gap-3">
+         <a href="#" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-primary"> Ver projeto <i data-lucide="external-link" class="w-4 h-4"></i> </a> <a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold btn-secondary"> Código <i data-lucide="github" class="w-4 h-4"></i> </a>
+        </div>
+       </div>
+      </article>
+     </div>
+    </div>
+   </section><!-- JORNADA -->
+   <section id="jornada" class="py-24 md:py-32 px-6 md:px-10 relative" style="background: var(--bg-secondary);">
+    <div class="max-w-5xl mx-auto">
+     <div class="fade-up mb-16">
+      <span class="section-label">04. Trajetória</span>
+      <h2 class="text-4xl md:text-5xl font-bold mt-4 mb-4">Evolução profissional</h2>
+      <p class="text-lg max-w-2xl" style="color: var(--text-secondary);">Uma trajetória construída com curiosidade, consistência e vontade de resolver problemas reais.</p>
+     </div>
+     <div class="relative pl-8 md:pl-12">
+      <div class="absolute left-0 md:left-2 top-2 bottom-0 w-0.5 timeline-line"></div>
+      <div class="fade-up relative mb-12">
+       <div class="absolute -left-[33px] md:-left-[41px] top-2 w-5 h-5 rounded-full timeline-dot" style="background: var(--accent);"></div>
+       <div class="rounded-2xl p-8" style="background: var(--bg-primary); border: 1px solid var(--border);">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+         <span class="font-mono text-xs px-3 py-1 rounded-full" style="background: var(--accent-glow); color: var(--accent);">Atual</span> <span class="font-mono text-xs" style="color: var(--text-muted);">2023 — Presente</span>
+        </div>
+        <h3 class="text-xl font-bold mb-1">Desenvolvedora Front-End Freelancer</h3>
+        <p class="text-sm mb-4" style="color: var(--accent);">Autônoma · Remoto</p>
+        <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Desenvolvimento de sistemas completos com HTML, CSS, JavaScript e Supabase.</li>
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Construção de dashboards e plataformas de agendamento para pequenos negócios.</li>
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Levantamento de requisitos, prototipação e entrega com foco em UX/UI.</li>
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Gestão autônoma de projetos, prazos e comunicação com clientes.</li>
+        </ul>
+        <div class="mt-4 pt-4 flex flex-wrap gap-2" style="border-top: 1px solid var(--border);">
+         <span class="text-xs" style="color: var(--text-muted);">Principais aprendizados:</span> <span class="text-xs font-medium" style="color: var(--accent);">autonomia técnica · visão de produto · entrega consistente</span>
+        </div>
+       </div>
+      </div>
+      <div class="fade-up relative mb-12">
+       <div class="absolute -left-[33px] md:-left-[41px] top-2 w-5 h-5 rounded-full timeline-dot" style="background: var(--accent); opacity: 0.8;"></div>
+       <div class="rounded-2xl p-8" style="background: var(--bg-primary); border: 1px solid var(--border);">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+         <span class="font-mono text-xs" style="color: var(--text-muted);">2021 — 2023</span>
+        </div>
+        <h3 class="text-xl font-bold mb-1">Designer Freelancer</h3>
+        <p class="text-sm mb-4" style="color: var(--accent);">Design Gráfico e Digital · Remoto</p>
+        <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Criação de identidades visuais, materiais de marketing e interfaces para web.</li>
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Desenvolvimento da base de UX/UI aplicada hoje no desenvolvimento front-end.</li>
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Atendimento direto ao cliente, brainstorming de conceitos e entregas no prazo.</li>
+        </ul>
+        <div class="mt-4 pt-4 flex flex-wrap gap-2" style="border-top: 1px solid var(--border);">
+         <span class="text-xs" style="color: var(--text-muted);">Principais aprendizados:</span> <span class="text-xs font-medium" style="color: var(--accent);">olhar estático · hierarquia visual · atenção ao detalhe</span>
+        </div>
+       </div>
+      </div>
+      <div class="fade-up relative">
+       <div class="absolute -left-[33px] md:-left-[41px] top-2 w-5 h-5 rounded-full timeline-dot" style="background: var(--accent); opacity: 0.6;"></div>
+       <div class="rounded-2xl p-8" style="background: var(--bg-primary); border: 1px solid var(--border);">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+         <span class="font-mono text-xs" style="color: var(--text-muted);">Anos anteriores</span>
+        </div>
+        <h3 class="text-xl font-bold mb-1">Experiência Administrativa</h3>
+        <p class="text-sm mb-4" style="color: var(--accent);">Organização e processos</p>
+        <ul class="space-y-2 text-sm" style="color: var(--text-secondary);">
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Organização de processos, documentação e gestão de rotinas.</li>
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Comunicação clara com equipes e clientes em diferentes contextos.</li>
+         <li class="flex gap-3"><i data-lucide="check" class="w-4 h-4 flex-shrink-0 mt-0.5" style="color: var(--accent);"></i> Base sólida em organização que hoje é aplicada à gestão de projetos técnicos.</li>
+        </ul>
+        <div class="mt-4 pt-4 flex flex-wrap gap-2" style="border-top: 1px solid var(--border);">
+         <span class="text-xs" style="color: var(--text-muted);">Principais aprendizados:</span> <span class="text-xs font-medium" style="color: var(--accent);">organização · comunicação · gestão de tempo</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- CONTATO -->
+   <section id="contato" class="py-24 md:py-32 px-6 md:px-10 relative overflow-hidden">
+    <div class="blob" style="background: var(--accent); width: 500px; height: 500px; bottom: -200px; left: 50%; transform: translateX(-50%); opacity: 0.2;"></div>
+    <div class="max-w-4xl mx-auto relative z-10">
+     <div class="fade-up text-center mb-16">
+      <span class="section-label" style="justify-content: center; display: inline-flex;">05. Contato</span>
+      <h2 class="text-4xl md:text-6xl font-bold mt-4 mb-4 gradient-text">Vamos trabalhar juntos?</h2>
+      <p class="text-lg max-w-2xl mx-auto" style="color: var(--text-secondary);">Estou aberta a novas oportunidades <strong style="color: var(--accent);">CLT ou PJ</strong>. Se você busca uma dev comprometida, organizada e com visão de produto, vamos conversar.</p>
+     </div>
+     <div class="fade-up grid sm:grid-cols-2 gap-4 mb-8">
+      <a href="mailto:yasmimbernardo1992@gmail.com" id="contactEmailLink" class="group rounded-2xl p-6 transition-all hover:-translate-y-1" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--accent-glow); color: var(--accent);">
+         <i data-lucide="mail" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+         <p class="text-xs font-mono mb-1" style="color: var(--text-muted);">E-MAIL</p>
+         <p class="font-semibold text-sm truncate" id="contactEmailText">yasmimbernardo1992@gmail.com</p>
+         <p class="text-xs mt-1" style="color: var(--accent);">Enviar e-mail →</p>
+        </div>
+       </div></a> <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" id="contactWhatsLink" class="group rounded-2xl p-6 transition-all hover:-translate-y-1" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--accent-glow); color: var(--accent);">
+         <i data-lucide="message-circle" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+         <p class="text-xs font-mono mb-1" style="color: var(--text-muted);">WHATSAPP</p>
+         <p class="font-semibold text-sm">Conversar agora</p>
+         <p class="text-xs mt-1" style="color: var(--accent);">Chamar no WhatsApp →</p>
+        </div>
+       </div></a> <a href="https://github.com/yasmim-bernardo" target="_blank" rel="noopener noreferrer" id="contactGithubLink" class="group rounded-2xl p-6 transition-all hover:-translate-y-1" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--accent-glow); color: var(--accent);">
+         <i data-lucide="github" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+         <p class="text-xs font-mono mb-1" style="color: var(--text-muted);">GITHUB</p>
+         <p class="font-semibold text-sm truncate">@yasmim-bernardo</p>
+         <p class="text-xs mt-1" style="color: var(--accent);">Ver repositórios →</p>
+        </div>
+       </div></a> <a href="https://www.linkedin.com/in/yasmim-bernardo-568267205/" target="_blank" rel="noopener noreferrer" id="contactLinkedinLink" class="group rounded-2xl p-6 transition-all hover:-translate-y-1" style="background: var(--bg-secondary); border: 1px solid var(--border);">
+       <div class="flex items-start gap-4">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: var(--accent-glow); color: var(--accent);">
+         <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+         <p class="text-xs font-mono mb-1" style="color: var(--text-muted);">LINKEDIN</p>
+         <p class="font-semibold text-sm">Conectar</p>
+         <p class="text-xs mt-1" style="color: var(--accent);">Ver perfil →</p>
+        </div>
+       </div></a>
+     </div>
+     <div class="fade-up text-center">
+      <a href="mailto:yasmimbernardo1992@gmail.com" class="inline-flex items-center gap-3 px-8 py-4 rounded-xl font-bold btn-primary"> <i data-lucide="send" class="w-5 h-5"></i> Enviar uma proposta </a>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="py-10 px-6 md:px-10 border-t" style="border-color: var(--border); background: var(--bg-secondary);">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+     <div class="flex items-center gap-2 font-mono text-sm" style="color: var(--text-muted);">
+      <span style="color: var(--accent);">&lt;</span> Desenvolvido por <span style="color: var(--text-primary);">Yasmim Bernardo</span> <span style="color: var(--accent);">/&gt;</span>
+     </div>
+     <p class="font-mono text-xs" style="color: var(--text-muted);">© 2025 — Todos os direitos reservados</p>
+    </div>
+   </footer>
+  </main>
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+    
+    // Default config
+    const defaultConfig = {
+      hero_name: 'Yasmim Bernardo.',
+      hero_title: 'Desenvolvedora Front-End',
+      hero_subtitle: 'Criando interfaces modernas, funcionais e orientadas a resultados.',
+      hero_description: 'Transformo ideias em experiências digitais bem estruturadas, unindo design, código e foco no usuário. Entrego projetos com clareza técnica e atenção aos detalhes.',
+      about_text: 'Desenvolvedora front-end com foco em soluções práticas, experiência em HTML, CSS, JavaScript e Supabase.',
+      contact_email: 'yasmimbernardo1992@gmail.com',
+      contact_whatsapp: 'https://wa.me/',
+      contact_github: 'https://github.com/yasmim-bernardo',
+      contact_linkedin: 'https://www.linkedin.com/in/yasmim-bernardo-568267205/'
+    };
+    
+    function onConfigChange(config) {
+      const merged = { ...defaultConfig, ...config };
+      
+      const heroName = document.getElementById('heroName');
+      const heroTitle = document.getElementById('heroTitle');
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      const heroDescription = document.getElementById('heroDescription');
+      
+      if (heroName) heroName.textContent = merged.hero_name;
+      if (heroTitle) heroTitle.textContent = merged.hero_title;
+      if (heroSubtitle) heroSubtitle.textContent = merged.hero_subtitle;
+      if (heroDescription) heroDescription.textContent = merged.hero_description;
+      
+      // Contact links
+      const emailLink = document.getElementById('contactEmailLink');
+      const emailText = document.getElementById('contactEmailText');
+      if (emailLink) emailLink.href = `mailto:${merged.contact_email}`;
+      if (emailText) emailText.textContent = merged.contact_email;
+      
+      const whatsLink = document.getElementById('contactWhatsLink');
+      if (whatsLink) whatsLink.href = merged.contact_whatsapp;
+      
+      const githubLink = document.getElementById('contactGithubLink');
+      const socialGithub = document.getElementById('socialGithub');
+      const projectsGithub = document.getElementById('projectsGithubLink');
+      if (githubLink) githubLink.href = merged.contact_github;
+      if (socialGithub) socialGithub.href = merged.contact_github;
+      if (projectsGithub) projectsGithub.href = merged.contact_github;
+      
+      const linkedinLink = document.getElementById('contactLinkedinLink');
+      const socialLinkedin = document.getElementById('socialLinkedin');
+      if (linkedinLink) linkedinLink.href = merged.contact_linkedin;
+      if (socialLinkedin) socialLinkedin.href = merged.contact_linkedin;
+    }
+    
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: () => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => {
+          const merged = { ...defaultConfig, ...config };
+          return new Map([
+            ['hero_name', merged.hero_name],
+            ['hero_title', merged.hero_title],
+            ['hero_subtitle', merged.hero_subtitle],
+            ['hero_description', merged.hero_description],
+            ['about_text', merged.about_text],
+            ['contact_email', merged.contact_email],
+            ['contact_whatsapp', merged.contact_whatsapp],
+            ['contact_github', merged.contact_github],
+            ['contact_linkedin', merged.contact_linkedin]
+          ]);
+        }
+      });
+    }
+    
+    // Mobile menu
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    let menuOpen = false;
+    
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.remove('hidden-menu');
+        menuIcon.setAttribute('data-lucide', 'x');
+        menuToggle.setAttribute('aria-expanded', 'true');
+      } else {
+        mobileMenu.classList.add('hidden-menu');
+        menuIcon.setAttribute('data-lucide', 'menu');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+      lucide.createIcons();
+    });
+    
+    // Close mobile menu when clicking links
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.add('hidden-menu');
+        menuIcon.setAttribute('data-lucide', 'menu');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        lucide.createIcons();
+      });
+    });
+    
+    // Intersection Observer for scroll animations
+    const observerOptions = {
+      threshold: 0.15,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          
+          // Animate skill bars
+          if (entry.target.querySelector('.skill-bar-fill')) {
+            entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+              const width = bar.getAttribute('data-width');
+              setTimeout(() => {
+                bar.style.width = width + '%';
+              }, 200);
+            });
+          }
+          
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-up, .fade-in').forEach(el => {
+      observer.observe(el);
+    });
+    
+    // Active nav link on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3, rootMargin: '-80px 0px -50% 0px' });
+    
+    sections.forEach(s => navObserver.observe(s));
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f171b88c1319c9a',t:'MTc3NzA1NDY3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
